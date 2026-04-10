@@ -1,0 +1,4 @@
+redis>=5.0.0
+pybreaker>=1.0.0
+fastapi>=0.110.0
+uvicorn>=0.29.0

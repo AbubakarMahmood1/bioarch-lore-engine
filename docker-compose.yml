@@ -1,0 +1,61 @@
+# BioArch Lore Engine — Docker Compose
+# Phase 2+: Spin up the whole body with `docker compose up`
+#
+# Phase 2: Uncomment services as you containerize them
+# Phase 5: Add Prometheus/Grafana services for observability
+
+version: "3.8"
+
+services:
+  # ──────────────────────────────────────────────
+  # NERVOUS SYSTEM — Redis (event bus)
+  # ──────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # ──────────────────────────────────────────────
+  # ORGANS — Uncomment as you implement each one
+  # ──────────────────────────────────────────────
+
+  # brain:
+  #   build: ./services/brain
+  #   environment:
+  #     REDIS_HOST: redis
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #   restart: unless-stopped
+
+  # heart:
+  #   build: ./services/heart
+  #   environment:
+  #     REDIS_HOST: redis
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #   restart: unless-stopped
+
+  # liver:
+  #   build: ./services/liver
+  #   environment:
+  #     REDIS_HOST: redis
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #   restart: unless-stopped
+
+  # gut:
+  #   build: ./services/gut
+  #   environment:
+  #     REDIS_HOST: redis
+  #   depends_on:
+  #     redis:
+  #       condition: service_healthy
+  #   restart: unless-stopped
